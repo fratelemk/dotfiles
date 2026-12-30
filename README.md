@@ -13,3 +13,25 @@
 | Void | `PS1="\[\e[38;5;107m\]\u\[\e[38;5;65m\]@\[\e[38;5;107m\]\h \[\e[38;5;229m\]\w \[\033[0m\]$ "` | `export PS1="%{%F{107}%}%n%{%F{065}%}@%{%F{107}%}%m %{%F{229}%}%1~ %{%f%}$ "` |
 
 <img src="terminal_themes.svg" width="100%">
+
+## Houdini
+
+### Set the primary GPU
+
+Find the available GPUs:
+```bash
+lspci -D | grep 'VGA'
+```
+
+| GPU             | Address        |
+| --------------- | -------------- |
+| Quadro P620     | `0000:17:00.0` |
+| Quadro RTX 5000 | `0000:65:00.0` |
+
+
+Select the address of the necessary GPU and add a rule:
+```bash
+GPU="0000:65:00.0"
+echo "SUBSYSTEM==\"drm\", ENV{DEVTYPE}==\"drm_minor\", KERNEL==\"card[0-9]*\", KERNELS==\"$GPU\", TAG+=\"mutter-device-preferred-primary\"" | sudo tee /etc/udev/rules.d/61-mutter-primary-gpu.rules
+```
+   
